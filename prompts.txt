@@ -1,0 +1,42 @@
+-------Prompts:-------
+
+1. Write a Playwright Python scraper skeleton with two functions:
+one to extract the top 5 articles from ekantipur.com/entertainment
+(fields: title, image_url, category, author) and one to extract
+the Cartoon of the Day (title,  author, image_url ) from the homepage. Save results to output.json
+with ensure_ascii=False.
+i have already written a function to extract top 5 articles from ekantipur.com/entertainment . refactor it if necessary
+
+
+
+2. Update my `get_cartoon_of_the_day` function with these exact details 
+found via DevTools on ekantipur.com:
+
+The cartoon is inside a Swiper slider. The active slide has these classes:
+"swiper-slide c-slide swiper-slide-active"
+
+Use this selector for the active slide:
+  "div.swiper-slide.c-slide.swiper-slide-active"
+
+Inside that slide:
+- Image: query_selector("img") — the src attribute is the image_url
+- Title/description: read the "alt" attribute of that same img tag
+- Author: None (not available — hardcode null)
+
+Make sure to:
+- Handle src starting with "//" by prepending "https:"
+- Wrap in try/except, return {"title": None, "image_url": None, "author": None} on failure
+- Use page.wait_for_selector("div.swiper-slide.c-slide.swiper-slide-active", timeout=10000) 
+  before querying, since the slider loads dynamically
+
+
+
+3. Some images on ekantipur.com use data-src instead of src for lazy loading.
+Update my image extraction so it checks src first, then data-src,
+then data-lazy-src, and makes relative URLs absolute.
+
+
+
+4. Wrap each field extraction (title, image_url, category, author)
+in a try/except block so the scraper doesn't crash if an element
+is missing. Return None for missing fields.
